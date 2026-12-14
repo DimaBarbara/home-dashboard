@@ -38,6 +38,15 @@ pages:
                 url: https://one.one.one.one
       - size: full
         widgets:
+          - type: docker-containers
+            title: Контейнери
+            sock-path: http://127.0.0.1:2375
+            containers:
+              light-bot-bot-1: { name: Бот по світлу }
+              semaphore-app-1: { name: Semaphore }
+              adguardhome: { name: AdGuard Home }
+              dashboard-glance-1: { name: Glance }
+              dashboard-dockerproxy-1: { name: Docker proxy }
           - type: dns-stats
             title: AdGuard
             service: adguard
