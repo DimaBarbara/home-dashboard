@@ -1,0 +1,69 @@
+server:
+  port: 8080
+
+theme:
+  background-color: 0 0 10
+  primary-color: 41 96 54
+  contrast-multiplier: 1.1
+
+pages:
+  - name: Дім
+    columns:
+      - size: small
+        widgets:
+          - type: server-stats
+            servers:
+              - type: local
+                name: home-server
+          - type: monitor
+            title: Сервіси
+            cache: 1m
+            sites:
+              - title: AdGuard Home
+                url: http://${SERVER_IP}
+                check-url: ${ADGUARD_URL}
+              - title: Semaphore
+                url: https://github.com/DimaBarbara/semaphore
+                check-url: http://127.0.0.1:8787/health
+              - title: Роутер
+                url: http://${ROUTER_IP}
+      - size: full
+        widgets:
+          - type: dns-stats
+            title: AdGuard
+            service: adguard
+            url: ${ADGUARD_URL}
+            username: ${ADGUARD_USER}
+            password: ${ADGUARD_PASSWORD}
+            hide-top-domains: true
+            hour-format: 24h
+          - type: bookmarks
+            title: Посилання
+            groups:
+              - title: Дім
+                links:
+                  - title: Бот по світлу
+                    url: ${BOT_URL}
+                  - title: Solarman
+                    url: https://home.solarmanpv.com
+                  - title: AdGuard
+                    url: http://${SERVER_IP}
+                  - title: Роутер
+                    url: http://${ROUTER_IP}
+                  - title: Tailscale
+                    url: https://login.tailscale.com/admin/machines
+              - title: Робота
+                links:
+                  - title: GitHub
+                    url: https://github.com/DimaBarbara
+                  - title: Claude
+                    url: https://claude.ai
+      - size: small
+        widgets:
+          - type: weather
+            title: Погода
+            location: ${WEATHER_LOCATION}
+            hour-format: 24h
+          - type: calendar
+            title: Календар
+            first-day-of-week: monday

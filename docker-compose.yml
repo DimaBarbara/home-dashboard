@@ -1,0 +1,20 @@
+name: dashboard
+services:
+  glance:
+    image: glanceapp/glance:v0.8.8
+    restart: unless-stopped
+    network_mode: host          # reaches AdGuard and Semaphore on this machine
+    volumes:
+      - ./glance.yml:/app/config/glance.yml:ro
+    environment:
+      SERVER_IP: ${SERVER_IP:?set SERVER_IP in .env}
+      ROUTER_IP: ${ROUTER_IP:-192.168.31.1}
+      ADGUARD_URL: ${ADGUARD_URL:-http://127.0.0.1}
+      ADGUARD_USER: ${ADGUARD_USER:-}
+      ADGUARD_PASSWORD: ${ADGUARD_PASSWORD:-}
+      BOT_URL: ${BOT_URL:-https://t.me}
+      WEATHER_LOCATION: ${WEATHER_LOCATION:-Kyiv, Ukraine}
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
