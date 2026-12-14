@@ -6,12 +6,14 @@ services:
     network_mode: host          # reaches AdGuard and Semaphore on this machine
     volumes:
       - ./glance.yml:/app/config/glance.yml:ro
+      - ./disk:/mnt/disk:ro     # empty folder, only to report how full the server disk is
     environment:
       SERVER_IP: ${SERVER_IP:?set SERVER_IP in .env}
       ROUTER_IP: ${ROUTER_IP:-192.168.31.1}
       ADGUARD_URL: ${ADGUARD_URL:-http://127.0.0.1}
       ADGUARD_USER: ${ADGUARD_USER:-}
       ADGUARD_PASSWORD: ${ADGUARD_PASSWORD:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8787}
       BOT_URL: ${BOT_URL:-https://t.me}
       WEATHER_LOCATION: ${WEATHER_LOCATION:-Kyiv, Ukraine}
     logging:

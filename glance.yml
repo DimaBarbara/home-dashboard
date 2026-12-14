@@ -15,6 +15,11 @@ pages:
             servers:
               - type: local
                 name: home-server
+                hide-mountpoints-by-default: true
+                mountpoints:
+                  "/mnt/disk":
+                    name: Диск
+                    hide: false
           - type: monitor
             title: Сервіси
             cache: 1m
@@ -27,6 +32,10 @@ pages:
                 check-url: http://127.0.0.1:8787/health
               - title: Роутер
                 url: http://${ROUTER_IP}
+              - title: Semaphore HTTPS
+                url: ${PUBLIC_URL}/health
+              - title: Інтернет
+                url: https://one.one.one.one
       - size: full
         widgets:
           - type: dns-stats
@@ -58,6 +67,19 @@ pages:
                     url: https://github.com/DimaBarbara
                   - title: Claude
                     url: https://claude.ai
+          - type: releases
+            title: Оновлення
+            cache: 6h
+            show-source-icon: true
+            repositories:
+              - AdguardTeam/AdGuardHome
+              - glanceapp/glance
+          - type: repository
+            repository: DimaBarbara/semaphore
+            cache: 1h
+            pull-requests-limit: 5
+            issues-limit: 5
+            commits-limit: 3
       - size: small
         widgets:
           - type: weather
